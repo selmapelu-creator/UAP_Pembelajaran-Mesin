@@ -17,22 +17,6 @@
 
 ---
 
-## 📑 Table of Contents
-
-- [Quick Stats](#-quick-stats)
-- [Overview](#-overview)
-- [Dataset](#-dataset)
-- [Models Architecture](#-models-architecture)
-- [Performance Comparison](#-performance-comparison)
-- [Key Features](#-key-features)
-- [Installation](#-installation)
-- [Live Demo](#-live-demo)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [Future Improvements](#-future-improvements)
-
----
-
 ## 📊 Quick Stats
 
 | Metric | Value |
@@ -47,7 +31,7 @@
 
 ## 🎯 Overview
 
-Proyek ini mengimplementasikan sistem prediksi kepuasan penumpang pesawat (*Airline Passenger Satisfaction*) menggunakan *machine learning* untuk mengklasifikasikan penumpang ke dalam dua kategori: **Satisfied** dan **Neutral or Dissatisfied**. Sistem membandingkan **tiga arsitektur model**: **XGBoost Classifier**, **Random Forest Classifier**, dan **Feedforward Neural Network (MLP)**.
+Proyek ini mengimplementasikan sistem prediksi kepuasan penumpang pesawat (*Airline Passenger Satisfaction*) menggunakan *machine learning* untuk mengklasifikasikan penumpang ke dalam dua kategori: **Satisfied** dan **Neutral or Dissatisfied**.
 
 ### 🎓 Academic Context
 - **Course:** Pembelajaran Mesin — Semester 7
@@ -61,7 +45,6 @@ Proyek ini mengimplementasikan sistem prediksi kepuasan penumpang pesawat (*Airl
 - **Source:** [Kaggle — Airline Passenger Satisfaction](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
 - **Total Records:** 103.904 baris (`train.csv`)
 - **Total Features:** 25 kolom (22 fitur aktif setelah pembersihan)
-- **Data Type:** Data Tabular (Numerik kontinu, skala rating 0–5, dan kategorikal)
 - **Target Variable:** `satisfaction` (*Satisfied* / *Neutral or Dissatisfied*)
 
 ---
@@ -69,7 +52,7 @@ Proyek ini mengimplementasikan sistem prediksi kepuasan penumpang pesawat (*Airl
 ## 🧠 Models Architecture
 
 ### 1. XGBoost Classifier (*Extreme Gradient Boosting*)
-```text
+```
 Input Features (22 tabular features)
           │
           ▼
@@ -80,11 +63,12 @@ Input Features (22 tabular features)
           │
           ▼
   Sigmoid → Probability [0, 1] → Prediction
-  Membangun pohon keputusan (decision tree) secara berurutan untuk memperbaiki kesalahan prediksi pohon sebelumnya.
+```
+- Membangun pohon keputusan secara berurutan untuk memperbaiki kesalahan prediksi pohon sebelumnya.
+- Sangat efektif menangani data tabular campuran tanpa memerlukan normalisasi yang ketat.
 
-Sangat efektif menangani data tabular campuran tanpa memerlukan normalisasi yang ketat.
-
-2. Feedforward Neural Network / MLP (MLPClassifier)
+### 2. Feedforward Neural Network / MLP (`MLPClassifier`)
+```
 Input Layer (22 scaled features)
           │
           ▼
@@ -98,11 +82,12 @@ Dense(32, activation='relu')
           │
           ▼
 Output Layer (Sigmoid) → Prediction
-Preprocessing: Normalisasi fitur menggunakan StandardScaler
+```
+- **Preprocessing:** Normalisasi fitur menggunakan `StandardScaler`.
+- **Optimizer:** Adam | **Activation:** ReLU (*hidden layers*).
 
-Optimizer: Adam | Activation Function: ReLU (hidden layers)
-
-3. Random Forest Classifier (Bagging Ensemble)
+### 3. Random Forest Classifier (*Bagging Ensemble*)
+```
 Input Features (22 tabular features)
           │
           ▼
@@ -113,14 +98,59 @@ Input Features (22 tabular features)
           │
           ▼
   Majority Voting / Average Probability → Prediction
-  Melatih 100 pohon keputusan secara paralel menggunakan bootstrap aggregating (bagging) sehingga stabil dan tahan terhadap overfitting.
+```
+- Melatih 100 pohon keputusan secara paralel (*bagging*) sehingga stabil dan tahan terhadap *overfitting*.
 
-  📈 Performance ComparisonOverall Accuracy ComparisonModelAccuracyF1-ScoreBest StrengthXGBoost Classifier96.43%95.82%Akurasi tertinggi & sangat efektif untuk data tabularRandom Forest Classifier96.25%95.62%Stabil, paralel, dan tahan terhadap overfittingMLP (Feedforward NN)96.03%95.36%Baik menangkap hubungan non-linear antar fitur
-  Evaluation VisualizationComprehensive Model ComparisonStrengths & WeaknessesModel✅ Strengths⚠️ Weaknesses💡 Best Use CaseXGBoost Classifier• Akurasi tertinggi (96.43%)• Tidak terlalu sensitif terhadap skala fitur• Sangat akurat pada batas aturan layanan• Kurang optimal untuk data citra/teks mentahSistem produksi untuk prediksi data tabular penerbanganRandom Forest Classifier• Stabil & tahan overfitting• Mudah diinterpretasi (feature importance)• Ukuran file model (.pkl) cenderung lebih besarPrediksi tabular yang membutuhkan kestabilan tinggiMLP (Neural Network)• Mampu mempelajari pola non-linear kompleks• Arsitektur fleksibel• Wajib normalisasi fitur (StandardScaler)• Sedikit di bawah model berbasis pohonEksperimen deep learning & perbandingan arsitektur🚀 Key FeaturesReal-Time Prediction: Simulasi input data profil dan rating layanan penumpang untuk melihat prediksi (Satisfied / Neutral or Dissatisfied).Model Switching: Memilih dan membandingkan hasil prediksi antara XGBoost, MLP, dan Random Forest.Model Evaluation: Menampilkan metrik perbandingan akurasi, F1-score, dan grafik evaluasi 3 model.Feature Insights: Menampilkan fitur-fitur layanan yang paling berpengaruh terhadap kepuasan penumpang.💻 InstallationStep 1: Clone RepositoryBashgit clone [https://github.com/selmapelu/UAP_Pembelajaran-Mesin.git](https://github.com/selmapelu/UAP_Pembelajaran-Mesin.git)
+---
+
+## 📈 Performance Comparison
+
+### Overall Accuracy Comparison
+
+| Model | Accuracy | F1-Score | Best Strength |
+| :--- | :---: | :---: | :--- |
+| **XGBoost Classifier** | **96.43%** | **95.82%** | Akurasi tertinggi & sangat efektif untuk data tabular |
+| **Random Forest Classifier** | 96.25% | 95.62% | Stabil, paralel, dan tahan terhadap *overfitting* |
+| **MLP (Feedforward NN)** | 96.03% | 95.36% | Baik menangkap hubungan non-linear antar fitur |
+
+### Evaluation Visualization
+
+![Evaluasi Model](evaluasi_model.png)
+
+### Comprehensive Model Comparison
+
+| Model | ✅ Strengths | ⚠️ Weaknesses | 💡 Best Use Case |
+| :--- | :--- | :--- | :--- |
+| **XGBoost Classifier** | • Akurasi tertinggi (96.43%)<br>• Tidak terlalu sensitif terhadap skala fitur<br>• Sangat akurat pada batas aturan layanan | • Kurang optimal untuk data citra/teks mentah | Sistem produksi untuk prediksi data tabular penerbangan |
+| **Random Forest Classifier** | • Stabil & tahan *overfitting*<br>• Mudah diinterpretasi (*feature importance*) | • Ukuran file model (`.pkl`) cenderung lebih besar | Prediksi tabular yang membutuhkan kestabilan tinggi |
+| **MLP (Neural Network)** | • Mampu mempelajari pola non-linear kompleks<br>• Arsitektur fleksibel | • Wajib normalisasi fitur (`StandardScaler`)<br>• Sedikit di bawah model berbasis pohon | Eksperimen *deep learning* & perbandingan arsitektur |
+
+---
+
+## 💻 Installation & Usage
+
+```bash
+git clone [https://github.com/selmapelu/UAP_Pembelajaran-Mesin.git](https://github.com/selmapelu/UAP_Pembelajaran-Mesin.git)
 cd UAP_Pembelajaran-Mesin
-Step 2: Install DependenciesBashpip install -r requirements.txt
-Step 3: Run the ApplicationBashstreamlit run app.py
-Buka browser dan akses alamat http://localhost:8501.🔗 Live DemoWeb Application (Streamlit Cloud): [TEMPEL LINK STREAMLIT CLOUD DI SINI]GitHub Repository: https://github.com/selmapelu/UAP_Pembelajaran-Mesin📂 Project StructureUAP_Pembelajaran-Mesin/
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Buka browser di **`http://localhost:8501`**, pilih model di sidebar (**XGBoost**, **MLP**, atau **Random Forest**), lalu isi parameter penerbangan untuk melihat prediksi.
+
+---
+
+## 🔗 Live Demo
+
+- **Web Application (Streamlit Cloud):** `[TEMPEL LINK STREAMLIT CLOUD DI SINI]`
+- **GitHub Repository:** https://github.com/selmapelu/UAP_Pembelajaran-Mesin
+
+---
+
+## 📂 Project Structure
+
+```
+UAP_Pembelajaran-Mesin/
 ├── app.py                   # Aplikasi utama Streamlit (3 Model)
 ├── train.py                 # Skrip training & evaluasi 3 model
 ├── requirements.txt         # Daftar dependensi Python
@@ -132,4 +162,11 @@ Buka browser dan akses alamat http://localhost:8501.🔗 Live DemoWeb Applicatio
 ├── scaler.pkl               # StandardScaler untuk preprocessing
 ├── encoders.pkl             # LabelEncoder untuk fitur kategorikal
 └── feature_names.pkl        # Daftar urutan fitur model
-🛠️ Technologies UsedMachine Learning: XGBoost, Scikit-LearnWeb Framework: StreamlitData Processing: Pandas, NumPy, JoblibVisualization: Matplotlib, Seaborn🔮 Future ImprovementsMenambahkan penjelasan prediksi per penumpang menggunakan SHAP.Menambahkan fitur Batch Prediction (upload file CSV).Melakukan hyperparameter tuning lanjutan untuk meningkatkan skor F1 ketiga model.
+```
+
+---
+
+## 📚 References & Acknowledgments
+
+- [XGBoost Documentation](https://xgboost.readthedocs.io/) | [Scikit-Learn Docs](https://scikit-learn.org/stable/) | [Streamlit Docs](https://docs.streamlit.io/)
+- Terima kasih kepada dosen pengampu dan asisten laboratorium mata kuliah **Pembelajaran Mesin — Universitas Muhammadiyah Malang**.
