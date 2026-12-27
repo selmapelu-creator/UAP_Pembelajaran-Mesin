@@ -267,9 +267,6 @@ UAP_Pembelajaran-Mesin/
 - Breiman, L. (2001). *Random Forests*. Machine Learning, 45(1), 5–32.
 - Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). *Learning representations by back-propagating errors*. Nature, 323(6088), 533–536.
 
-### Tools & Frameworks
-- Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830. [Link](https://scikit-learn.org/stable/)
-- Streamlit Inc. (2024). *Streamlit Documentation*. [Link](https://docs.streamlit.io/)
 ---
 
 ## 🙏 Acknowledgments
