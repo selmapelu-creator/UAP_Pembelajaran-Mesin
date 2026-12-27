@@ -259,11 +259,17 @@ UAP_Pembelajaran-Mesin/
 
 ## 📚 References
 
-- [XGBoost Documentation](https://xgboost.readthedocs.io/)
-- [Scikit-Learn User Guide](https://scikit-learn.org/stable/)
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [Kaggle — Airline Passenger Satisfaction Dataset](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
+### Dataset
+- Klein, T. J. (2020). *Airline Passenger Satisfaction Dataset*. Kaggle. [Link](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
 
+### Model Architectures
+- Chen, T., & Guestrin, C. (2016). *XGBoost: A Scalable Tree Boosting System*. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining.
+- Breiman, L. (2001). *Random Forests*. Machine Learning, 45(1), 5–32.
+- Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). *Learning representations by back-propagating errors*. Nature, 323(6088), 533–536.
+
+### Tools & Frameworks
+- Pedregosa, F., et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830. [Link](https://scikit-learn.org/stable/)
+- Streamlit Inc. (2024). *Streamlit Documentation*. [Link](https://docs.streamlit.io/)
 ---
 
 ## 🙏 Acknowledgments
