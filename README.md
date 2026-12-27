@@ -216,7 +216,7 @@ Aplikasi akan terbuka di browser pada alamat **`http://localhost:8501`**.
 
 ## 🔗 Live Demo
 
-- **Web Application (Streamlit Cloud):** `[TEMPEL LINK STREAMLIT CLOUD DI SINI]`
+- **Web Application (Streamlit Cloud):** https://uappembelajaran-mesin-dcomxxyyt7bbfdfm6lmxfa.streamlit.app/
 - **GitHub Repository:** https://github.com/selmapelu/UAP_Pembelajaran-Mesin
 
 ---
